@@ -19,6 +19,14 @@ e_dep_ls = list(data_EV_1_year['e_dep'])
 n_ev_charge = list(data_EV_1_year['nEV_charge'])
 nuy = 0.9 # Charging efficiency
 
+options = {
+    "WLSACCESSID": "df40436a-f4d5-4f1f-91ce-24c28af03452",
+    "WLSSECRET": "f5bf2af6-91c7-4dfb-8d8f-9a62678e30b7",
+    "LICENSEID": 2583709
+}
+
+env = gp.Env(params=options)
+
 class BSP:
     def __init__(self):
         self.da_price  = None
@@ -87,7 +95,7 @@ class BSP:
 
         Scenarios = np.arange(1, len(dict_scenarios_near_rt[day].keys())+1,1)
 
-        model = gp.Model()
+        model = gp.Model(env=env)
         e_buy_rt = model.addVars(T_range, lb=emin_100, ub=0, name="E_buy") #kwh
         # Only allow underbidding (real-time exceed Day previous commitment)
 
@@ -172,7 +180,7 @@ class BSP:
         Scenarios = dict_scens.keys()
         probability = 1/len(Scenarios)
 
-        model = gp.Model()
+        model = gp.Model(env=env)
         e_buy = model.addVars(T_range, lb=emin_100, ub=0, name="E_DA") #kwh
         EVenergy = model.addVars(T_range,  lb=0, name="EVenergy") #kwh
         delta_e_buy_surplus = model.addVars(T_range, lb=0, ub=emax_100, name="delta_E_surplus") #kwh, consume less (surplus) than DA schedule/surplus
