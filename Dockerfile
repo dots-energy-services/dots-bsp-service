@@ -4,6 +4,7 @@ RUN mkdir /app/
 WORKDIR /app
 
 COPY src/Bspcalculationservice src/Bspcalculationservice
+COPY src/model src/model
 COPY pyproject.toml ./
 COPY README.md ./
 COPY requirements.txt ./
