@@ -1,64 +1,63 @@
 {
-    "name": "test",
-    "esdl_type" : "EConnection",
-    "description" : "this is a test description",
-    "relevant_links" : [
+  "name": "BSPCalculationService",
+  "esdl_type": "EnergySystem",
+  "description": "BSP day-ahead scheduling and real-time balancing dispatch",
+  "calculations": [
+    {
+      "name": "day ahead dispatch",
+      "description": "Solve day-ahead BSP schedule once per scenario day and publish current interval x_buy",
+      "time_period_in_seconds": 900,
+      "offset_in_seconds": 0,
+      "inputs": [],
+      "outputs": [
         {
-            "name" : "test link",
-            "url" : "https://example.com/test",
-            "description" : "this is a test link"
+          "name": "da_x_buy",
+          "data_type": "DOUBLE",
+          "description": "Day-ahead BSP traded energy x_buy for the current 15-minute interval",
+          "unit": "kWh"
+        }
+      ]
+    },
+    {
+      "name": "real time dispatch",
+      "description": "Optimize real-time BSP dispatch using the day-ahead schedule and near-real-time price scenarios",
+      "time_period_in_seconds": 900,
+      "offset_in_seconds": 1,
+      "inputs": [
+        {
+          "name": "da_x_buy",
+          "esdl_type": "EnergySystem",
+          "data_type": "DOUBLE",
+          "description": "Current interval day-ahead traded energy published by the BSP day-ahead calculation",
+          "unit": "kWh"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "e_up",
+          "data_type": "DOUBLE",
+          "description": "Upward flexibility activation for current interval",
+          "unit": "kWh"
         },
         {
-            "name" : "another test link",
-            "url" : "https://example.com/anothertest",
-            "description" : "this is another link"
-        }
-    ],
-    "calculations" : [
-        {
-            "name": "test calculation",
-            "description" : "test",
-            "time_period_in_seconds" : 900,
-            "offset_in_seconds" : 0,
-            "inputs" : [
-                {
-                    "name" : "input1",
-                    "esdl_type" : "PVInstallation",
-                    "data_type" : "DOUBLE",
-                    "description" : "input 1 description",
-                    "unit" : "K"
-                }
-            ],
-            "outputs" : [
-                {
-                    "name" : "output1",
-                    "data_type" : "DOUBLE",
-                    "description" : "output 1 description",
-                    "unit" : "W"
-                },
-                {
-                    "name" : "output2",
-                    "data_type" : "DOUBLE",
-                    "description" : "output 2 description",
-                    "unit" : "W"
-                }
-            ]
+          "name": "e_dn",
+          "data_type": "DOUBLE",
+          "description": "Downward flexibility activation for current interval",
+          "unit": "kWh"
         },
         {
-            "name": "test calculation 2",
-            "description" : "test",
-            "time_period_in_seconds" : 900,
-            "offset_in_seconds" : 100,
-            "inputs" : [
-            ],
-            "outputs" : [
-                {
-                    "name" : "output3",
-                    "data_type" : "DOUBLE",
-                    "description" : "output 3 description",
-                    "unit" : "W"
-                }
-            ]
+          "name": "buy_nrt_bsp",
+          "data_type": "DOUBLE",
+          "description": "Real-time traded energy for current interval",
+          "unit": "kWh"
+        },
+        {
+          "name": "e_prev",
+          "data_type": "DOUBLE",
+          "description": "Aggregate stored energy after this interval, carried into the next RT calculation",
+          "unit": "kWh"
         }
-    ]
+      ]
+    }
+  ]
 }
