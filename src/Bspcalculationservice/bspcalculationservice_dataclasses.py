@@ -9,6 +9,6 @@ class DayAheadDispatchOutput:
 class RealTimeDispatchOutput:
     e_up : float | None = None
     e_dn : float | None = None
-    buy_rt : float | None = None
+    buy_nrt_bsp : float | None = None
     e_prev : float | None = None
 

@@ -1,6 +1,6 @@
 {
   "name": "BSPCalculationService",
-  "esdl_type": "EnergySystem",
+  "esdl_type": "ElectricityCommodity",
   "description": "BSP day-ahead scheduling and real-time balancing dispatch",
   "calculations": [
     {
@@ -26,7 +26,7 @@
       "inputs": [
         {
           "name": "da_x_buy",
-          "esdl_type": "EnergySystem",
+          "esdl_type": "ElectricityCommodity",
           "data_type": "DOUBLE",
           "description": "Current interval day-ahead traded energy published by the BSP day-ahead calculation",
           "unit": "kWh"
