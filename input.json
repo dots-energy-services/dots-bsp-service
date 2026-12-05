@@ -11,7 +11,7 @@
       "inputs": [],
       "outputs": [
         {
-          "name": "da_x_buy",
+          "name": "bsp_da_x_buy",
           "data_type": "DOUBLE",
           "description": "Day-ahead BSP traded energy x_buy for the current 15-minute interval",
           "unit": "kWh"
@@ -25,7 +25,7 @@
       "offset_in_seconds": 1,
       "inputs": [
         {
-          "name": "da_x_buy",
+          "name": "bsp_da_x_buy",
           "esdl_type": "ElectricityCommodity",
           "data_type": "DOUBLE",
           "description": "Current interval day-ahead traded energy published by the BSP day-ahead calculation",

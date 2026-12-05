@@ -12,14 +12,14 @@ Solve day-ahead BSP schedule once per scenario day and publish current interval 
 #### Output values
 |Name             |data_type             |unit             |description             |
 |-----------------|----------------------|-----------------|------------------------|
-|da_x_buy|DOUBLE|kWh|Day-ahead BSP traded energy x_buy for the current 15-minute interval|
+|bsp_da_x_buy|DOUBLE|kWh|Day-ahead BSP traded energy x_buy for the current 15-minute interval|
 ### real time dispatch 
 
 Optimize real-time BSP dispatch using the day-ahead schedule and near-real-time price scenarios
 #### Input parameters
 |Name            |esdl_type            |data_type            |unit            |description            |
 |----------------|---------------------|---------------------|----------------|-----------------------|
-|da_x_buy|ElectricityCommodity|DOUBLE|kWh|Current interval day-ahead traded energy published by the BSP day-ahead calculation|
+|bsp_da_x_buy|ElectricityCommodity|DOUBLE|kWh|Current interval day-ahead traded energy published by the BSP day-ahead calculation|
 #### Output values
 |Name             |data_type             |unit             |description             |
 |-----------------|----------------------|-----------------|------------------------|

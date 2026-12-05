@@ -3,7 +3,7 @@ from typing import List
 
 @dataclass
 class DayAheadDispatchOutput:
-    da_x_buy : float | None = None
+    bsp_da_x_buy : float | None = None
 
 @dataclass
 class RealTimeDispatchOutput:

@@ -23,7 +23,7 @@ class BspcalculationserviceBase(HelicsSimulationExecutor):
         
             PublicationDescription(global_flag=True, 
                                     esdl_type="ElectricityCommodity",
-                                    output_name="da_x_buy",
+                                    output_name="bsp_da_x_buy",
                                     output_unit="kWh", 
                                     data_type=h.HelicsDataType.DOUBLE),
         ]
@@ -44,7 +44,7 @@ class BspcalculationserviceBase(HelicsSimulationExecutor):
         real_time_dispatch_inputs = [
         
             SubscriptionDescription(esdl_type="ElectricityCommodity", 
-                                    input_name="da_x_buy", 
+                                    input_name="bsp_da_x_buy", 
                                     input_unit="kWh", 
                                     input_type=h.HelicsDataType.DOUBLE),
         ]
