@@ -25,7 +25,7 @@ class BspcalculationserviceBase(HelicsSimulationExecutor):
                                     esdl_type="ElectricityCommodity",
                                     output_name="bsp_da_x_buy",
                                     output_unit="kWh", 
-                                    data_type=h.HelicsDataType.DOUBLE),
+                                    data_type=h.HelicsDataType.VECTOR),
         ]
         day_ahead_dispatch_information = HelicsCalculationInformation(
             time_period_in_seconds=900,
@@ -46,7 +46,7 @@ class BspcalculationserviceBase(HelicsSimulationExecutor):
             SubscriptionDescription(esdl_type="ElectricityCommodity", 
                                     input_name="bsp_da_x_buy", 
                                     input_unit="kWh", 
-                                    input_type=h.HelicsDataType.DOUBLE),
+                                    input_type=h.HelicsDataType.VECTOR),
         ]
         real_time_dispatch_outputs = [
         

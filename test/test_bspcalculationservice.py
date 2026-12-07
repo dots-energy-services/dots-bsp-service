@@ -59,7 +59,7 @@ class Test(unittest.TestCase):
                                          time_step_info, 
                                          TEST_ID, 
                                          self.energy_system)
-
+            print('--- rt_dict_res: ', rt_dict_res['buy_nrt_bsp'])
 
 if __name__ == '__main__':
     unittest.main()

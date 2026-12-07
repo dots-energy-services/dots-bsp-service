@@ -12,7 +12,7 @@
       "outputs": [
         {
           "name": "bsp_da_x_buy",
-          "data_type": "DOUBLE",
+          "data_type": "VECTOR",
           "description": "Day-ahead BSP traded energy x_buy for the current 15-minute interval",
           "unit": "kWh"
         }
@@ -27,7 +27,7 @@
         {
           "name": "bsp_da_x_buy",
           "esdl_type": "ElectricityCommodity",
-          "data_type": "DOUBLE",
+          "data_type": "VECTOR",
           "description": "Current interval day-ahead traded energy published by the BSP day-ahead calculation",
           "unit": "kWh"
         }
