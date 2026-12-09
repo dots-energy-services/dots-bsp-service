@@ -69,8 +69,8 @@ class Bspcalculationservice(BspcalculationserviceBase):
         self.previous_energy[esdl_id].append(float(result["e_prev"]))
         self.last_step[esdl_id] = step
 
-        return {"e_up": float(result["e_up"][0]),
-                "e_dn": float(result["e_dn"][0]),
+        return {"e_up": result["e_up"],
+                "e_dn": result["e_dn"],
                 "buy_nrt_bsp": float(result["buy_rt"][0]),
                 "e_prev": float(result["e_prev"])}
     

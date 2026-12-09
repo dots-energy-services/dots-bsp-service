@@ -35,13 +35,13 @@
       "outputs": [
         {
           "name": "e_up",
-          "data_type": "DOUBLE",
+          "data_type": "VECTOR",
           "description": "Upward flexibility activation for current interval",
           "unit": "kWh"
         },
         {
           "name": "e_dn",
-          "data_type": "DOUBLE",
+          "data_type": "VECTOR",
           "description": "Downward flexibility activation for current interval",
           "unit": "kWh"
         },

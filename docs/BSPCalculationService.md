@@ -23,8 +23,8 @@ Optimize real-time BSP dispatch using the day-ahead schedule and near-real-time 
 #### Output values
 |Name             |data_type             |unit             |description             |
 |-----------------|----------------------|-----------------|------------------------|
-|e_up|DOUBLE|kWh|Upward flexibility activation for current interval|
-|e_dn|DOUBLE|kWh|Downward flexibility activation for current interval|
+|e_up|VECTOR|kWh|Upward flexibility activation for current interval|
+|e_dn|VECTOR|kWh|Downward flexibility activation for current interval|
 |buy_nrt_bsp|DOUBLE|kWh|Real-time traded energy for current interval|
 |e_prev|DOUBLE|kWh|Aggregate stored energy after this interval, carried into the next RT calculation|
 
