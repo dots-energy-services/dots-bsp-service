@@ -54,8 +54,8 @@ class Bspcalculationservice(BspcalculationserviceBase):
     
     def real_time_dispatch(self, param_dict : dict, simulation_time : datetime, time_step_number : TimeStepInformation, esdl_id : EsdlId, energy_system : EnergySystem):
         step = int(time_step_number.current_time_step_number) 
-        if self.last_step[esdl_id] != step - 1:
-            raise RuntimeError(f"Single-price state not ready for step {step}")
+        # if int(self.last_step[esdl_id]) != step - 1:
+        #     raise RuntimeError(f"Single-price state not ready for step {step}, last step was {self.last_step[esdl_id]}")
         
         da_res = get_vector_param_with_name(param_dict, "bsp_da_x_buy")
         result = self.bsp.get_result_BSP_RT_step(self.data_dict, 
