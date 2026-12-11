@@ -40,6 +40,9 @@ class Bspcalculationservice(BspcalculationserviceBase):
             self.previous_energy[esdl_id] = [float(self.data_dict[self.date]["EV_agg_min"][0])]
             self.last_step[esdl_id] = -1
 
+        self.e_up_ls = []
+        self.e_dn_ls = []
+
     # def test_calculation(self, param_dict : dict, simulation_time : datetime, time_step_number : TimeStepInformation, esdl_id : EsdlId, energy_system : EnergySystem):
     #     ret_val = {}
     #     single_input1_value = get_single_param_with_name(param_dict, "input1") # returns the first value in param dict with "PV_Dispatch" in the key name
@@ -68,9 +71,11 @@ class Bspcalculationservice(BspcalculationserviceBase):
 
         self.previous_energy[esdl_id].append(float(result["e_prev"]))
         self.last_step[esdl_id] = step
+        self.e_up_ls.append(result["e_up"][0])
+        self.e_dn_ls.append(result["e_dn"][0])
 
-        return {"e_up": result["e_up"],
-                "e_dn": result["e_dn"],
+        return {"e_up": self.e_up_ls,
+                "e_dn": self.e_dn_ls,
                 "buy_nrt_bsp": float(result["buy_rt"][0]),
                 "e_prev": float(result["e_prev"])}
     
