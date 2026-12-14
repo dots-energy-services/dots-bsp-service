@@ -8,6 +8,9 @@ from dots_infrastructure import CalculationServiceHelperFunctions
 from Bspcalculationservice.bspcalculationservice import Bspcalculationservice
 from dots_infrastructure.DataClasses import TimeStepInformation
 
+from unittest.mock import Mock
+from unittest.mock import patch
+
 BROKER_TEST_PORT = 23404
 START_DATE_TIME = datetime(2024, 1, 1, 0, 0, 0)
 SIMULATION_DURATION_IN_SECONDS = 960
@@ -26,25 +29,30 @@ class Test(unittest.TestCase):
     def test_example(self):
         print('--- Test DA dispatch ---')
         service = Bspcalculationservice()
+        service.influx_connector = Mock(spec=service.influx_connector)
         service.init_calculation_service(self.energy_system)
         
         service.model_rate = 0.5
         service.date = 2
 
-        for i in range(0,10):
-            time_step_info = TimeStepInformation(i, 96)
-            da_dict_res = service.day_ahead_dispatch({}, 
-                                         datetime(2024,1,1),
-                                         time_step_info, 
-                                         TEST_ID, 
-                                         self.energy_system)
-            
-            print('--- da_dict_res step: ', da_dict_res['bsp_da_x_buy'][:10], '\n--- time_step_info: ', time_step_info)
+        with patch.object(service.influx_connector, "set_time_step_data_point") as write_point:
+            for i in range(0,10):
+                time_step_info = TimeStepInformation(i, 96)
+                da_dict_res = service.day_ahead_dispatch({}, 
+                                            datetime(2024,1,1),
+                                            time_step_info, 
+                                            TEST_ID, 
+                                            self.energy_system)
+                
+                print('--- da_dict_res step: ', da_dict_res['bsp_da_x_buy'][:10], '\n--- time_step_info: ', time_step_info)
+            write_point.assert_called_with(
+                TEST_ID, "bsp_da_x_buy", datetime(2024, 1, 1), da_dict_res["bsp_da_x_buy"][-1]) #loading_dual
 
     def test_real_time_dispatch(self):
         print('--- Test RT dispatch ---')
         service = Bspcalculationservice()
         service.init_calculation_service(self.energy_system)
+        service.influx_connector = Mock(spec=service.influx_connector)
         service.model_rate = 0.5
 
         da_dict_res = service.day_ahead_dispatch({}, 
@@ -52,14 +60,16 @@ class Test(unittest.TestCase):
                                                  0, 
                                                  TEST_ID, 
                                                  self.energy_system)
-        for i in range(0,10):
-            time_step_info = TimeStepInformation(i, 96)
-            rt_dict_res = service.real_time_dispatch(da_dict_res, 
-                                         datetime(2024,1,1),
-                                         time_step_info, 
-                                         TEST_ID, 
-                                         self.energy_system)
-            print('--- rt_dict_res: ', rt_dict_res['buy_nrt_bsp'])
+        with patch.object(service.influx_connector, "set_time_step_data_point") as write_point:
+            for i in range(0,10):
+                time_step_info = TimeStepInformation(i, 96)
+                rt_dict_res = service.real_time_dispatch(da_dict_res, 
+                                            datetime(2024,1,1),
+                                            time_step_info, 
+                                            TEST_ID, 
+                                            self.energy_system)
+                print('--- rt_dict_res: ', rt_dict_res['buy_nrt_bsp'])
+            write_point.assert_called_with(TEST_ID, "buy_nrt_bsp", datetime(2024, 1, 1), rt_dict_res["buy_nrt_bsp"]) #loading_dual
 
 if __name__ == '__main__':
     unittest.main()

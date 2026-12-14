@@ -43,23 +43,13 @@ class Bspcalculationservice(BspcalculationserviceBase):
         self.e_up_ls = []
         self.e_dn_ls = []
 
-    # def test_calculation(self, param_dict : dict, simulation_time : datetime, time_step_number : TimeStepInformation, esdl_id : EsdlId, energy_system : EnergySystem):
-    #     ret_val = {}
-    #     single_input1_value = get_single_param_with_name(param_dict, "input1") # returns the first value in param dict with "PV_Dispatch" in the key name
-    #     all_input1_values = get_vector_param_with_name(param_dict, "input1") # returns all the values as a list in param_dict with "PV_Dispatch" in the key name
-    #     ret_val["output1"] = single_input1_value
-    #     ret_val["output2"] = sum(all_input1_values)
-    #     self.influx_connector.set_time_step_data_point(esdl_id, "EConnectionDispatch", simulation_time, ret_val["EConnectionDispatch"])
-    #     return ret_val
-
     def day_ahead_dispatch(self, param_dict: dict, simulation_time: datetime, time_step_number: TimeStepInformation, esdl_id: EsdlId, energy_system: EnergySystem):
+        for i in range(len(self.da_results[self.date]['x_buy'])):
+            self.influx_connector.set_time_step_data_point(esdl_id, "bsp_da_x_buy", simulation_time, self.da_results[self.date]['x_buy'][i])
         return {'bsp_da_x_buy': self.da_results[self.date]['x_buy']}
     
     def real_time_dispatch(self, param_dict : dict, simulation_time : datetime, time_step_number : TimeStepInformation, esdl_id : EsdlId, energy_system : EnergySystem):
         step = int(time_step_number.current_time_step_number) 
-        # if int(self.last_step[esdl_id]) != step - 1:
-        #     raise RuntimeError(f"Single-price state not ready for step {step}, last step was {self.last_step[esdl_id]}")
-        
         da_res = get_vector_param_with_name(param_dict, "bsp_da_x_buy")
         result = self.bsp.get_result_BSP_RT_step(self.data_dict, 
                                                           da_res, 
@@ -73,6 +63,10 @@ class Bspcalculationservice(BspcalculationserviceBase):
         self.last_step[esdl_id] = step
         self.e_up_ls.append(result["e_up"][0])
         self.e_dn_ls.append(result["e_dn"][0])
+
+        self.influx_connector.set_time_step_data_point(esdl_id, "e_up", simulation_time, self.e_up_ls[0])
+        self.influx_connector.set_time_step_data_point(esdl_id, "e_dn", simulation_time, self.e_dn_ls[0])
+        self.influx_connector.set_time_step_data_point(esdl_id, "buy_nrt_bsp", simulation_time, result["buy_rt"][0])
 
         return {"e_up": self.e_up_ls,
                 "e_dn": self.e_dn_ls,
