@@ -44,8 +44,9 @@ class Bspcalculationservice(BspcalculationserviceBase):
         self.e_dn_ls = []
 
     def day_ahead_dispatch(self, param_dict: dict, simulation_time: datetime, time_step_number: TimeStepInformation, esdl_id: EsdlId, energy_system: EnergySystem):
-        for i in range(len(self.da_results[self.date]['x_buy'])):
-            self.influx_connector.set_time_step_data_point(esdl_id, "bsp_da_x_buy", simulation_time, self.da_results[self.date]['x_buy'][i])
+        step = int(time_step_number.current_time_step_number) 
+        self.influx_connector.set_time_step_data_point(esdl_id, "bsp_da_x_buy", simulation_time, self.da_results[self.date]['x_buy'][step])
+        print('----------bsp_da_x_buy, simulation_time', step, self.da_results[self.date]['x_buy'])
         return {'bsp_da_x_buy': self.da_results[self.date]['x_buy']}
     
     def real_time_dispatch(self, param_dict : dict, simulation_time : datetime, time_step_number : TimeStepInformation, esdl_id : EsdlId, energy_system : EnergySystem):

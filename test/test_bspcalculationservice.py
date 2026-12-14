@@ -46,7 +46,7 @@ class Test(unittest.TestCase):
                 
                 print('--- da_dict_res step: ', da_dict_res['bsp_da_x_buy'][:10], '\n--- time_step_info: ', time_step_info)
             write_point.assert_called_with(
-                TEST_ID, "bsp_da_x_buy", datetime(2024, 1, 1), da_dict_res["bsp_da_x_buy"][-1]) #loading_dual
+                TEST_ID, "bsp_da_x_buy", datetime(2024, 1, 1), da_dict_res["bsp_da_x_buy"][9]) #loading_dual
 
     def test_real_time_dispatch(self):
         print('--- Test RT dispatch ---')
@@ -57,7 +57,7 @@ class Test(unittest.TestCase):
 
         da_dict_res = service.day_ahead_dispatch({}, 
                                                  datetime(2024,1,1),
-                                                 0, 
+                                                 TimeStepInformation(0, 96), 
                                                  TEST_ID, 
                                                  self.energy_system)
         with patch.object(service.influx_connector, "set_time_step_data_point") as write_point:
