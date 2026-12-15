@@ -65,8 +65,8 @@ class Bspcalculationservice(BspcalculationserviceBase):
         self.e_up_ls.append(result["e_up"][0])
         self.e_dn_ls.append(result["e_dn"][0])
 
-        self.influx_connector.set_time_step_data_point(esdl_id, "e_up", simulation_time, self.e_up_ls[0])
-        self.influx_connector.set_time_step_data_point(esdl_id, "e_dn", simulation_time, self.e_dn_ls[0])
+        self.influx_connector.set_time_step_data_point(esdl_id, "e_up", simulation_time, result["e_up"][0])
+        self.influx_connector.set_time_step_data_point(esdl_id, "e_dn", simulation_time, result["e_dn"][0])
         self.influx_connector.set_time_step_data_point(esdl_id, "buy_nrt_bsp", simulation_time, result["buy_rt"][0])
 
         return {"e_up": self.e_up_ls,
