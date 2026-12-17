@@ -42,10 +42,11 @@ class Bspcalculationservice(BspcalculationserviceBase):
 
         self.e_up_ls = []
         self.e_dn_ls = []
+        self.nEV_group = 2
 
     def day_ahead_dispatch(self, param_dict: dict, simulation_time: datetime, time_step_number: TimeStepInformation, esdl_id: EsdlId, energy_system: EnergySystem):
         step = int(time_step_number.current_time_step_number) 
-        self.influx_connector.set_time_step_data_point(esdl_id, "bsp_da_x_buy", simulation_time, self.da_results[self.date]['x_buy'][step])
+        self.influx_connector.set_time_step_data_point(esdl_id, "bsp_da_x_buy", simulation_time, self.da_results[self.date]['x_buy'][step]*self.nEV_group)
         print('----------bsp_da_x_buy, simulation_time', step, self.da_results[self.date]['x_buy'])
         return {'bsp_da_x_buy': self.da_results[self.date]['x_buy']}
     
@@ -62,16 +63,16 @@ class Bspcalculationservice(BspcalculationserviceBase):
 
         self.previous_energy[esdl_id].append(float(result["e_prev"]))
         self.last_step[esdl_id] = step
-        self.e_up_ls.append(result["e_up"][0])
-        self.e_dn_ls.append(result["e_dn"][0])
+        self.e_up_ls.append(result["e_up"][0]*self.nEV_group)
+        self.e_dn_ls.append(result["e_dn"][0]*self.nEV_group)
 
-        self.influx_connector.set_time_step_data_point(esdl_id, "e_up", simulation_time, result["e_up"][0])
-        self.influx_connector.set_time_step_data_point(esdl_id, "e_dn", simulation_time, result["e_dn"][0])
-        self.influx_connector.set_time_step_data_point(esdl_id, "buy_nrt_bsp", simulation_time, result["buy_rt"][0])
+        self.influx_connector.set_time_step_data_point(esdl_id, "e_up", simulation_time, result["e_up"][0]*self.nEV_group)
+        self.influx_connector.set_time_step_data_point(esdl_id, "e_dn", simulation_time, result["e_dn"][0]*self.nEV_group)
+        self.influx_connector.set_time_step_data_point(esdl_id, "buy_nrt_bsp", simulation_time, result["buy_rt"][0]*self.nEV_group)
 
         return {"e_up": self.e_up_ls,
                 "e_dn": self.e_dn_ls,
-                "buy_nrt_bsp": float(result["buy_rt"][0]),
+                "buy_nrt_bsp": float(result["buy_rt"][0])*self.nEV_group,
                 "e_prev": float(result["e_prev"])}
     
 if __name__ == "__main__":
