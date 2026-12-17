@@ -47,12 +47,14 @@ class Bspcalculationservice(BspcalculationserviceBase):
     def day_ahead_dispatch(self, param_dict: dict, simulation_time: datetime, time_step_number: TimeStepInformation, esdl_id: EsdlId, energy_system: EnergySystem):
         step = int(time_step_number.current_time_step_number) 
         self.influx_connector.set_time_step_data_point(esdl_id, "bsp_da_x_buy", simulation_time, self.da_results[self.date]['x_buy'][step]*self.nEV_group)
-        print('----------bsp_da_x_buy, simulation_time', step, self.da_results[self.date]['x_buy'])
-        return {'bsp_da_x_buy': self.da_results[self.date]['x_buy']}
+        print('----------bsp_da_x_buy, simulation_time', step, self.da_results[self.date]['x_buy']*self.nEV_group)
+        bsp_da_x_buy_ls = [x*self.nEV_group for x in self.da_results[self.date]['x_buy']]
+        return {'bsp_da_x_buy': bsp_da_x_buy_ls}
     
     def real_time_dispatch(self, param_dict : dict, simulation_time : datetime, time_step_number : TimeStepInformation, esdl_id : EsdlId, energy_system : EnergySystem):
         step = int(time_step_number.current_time_step_number) 
-        da_res = get_vector_param_with_name(param_dict, "bsp_da_x_buy")
+        da_res = [self.da_results[self.date]['x_buy']] #get_vector_param_with_name(param_dict, "bsp_da_x_buy")
+        
         result = self.bsp.get_result_BSP_RT_step(self.data_dict, 
                                                           da_res, 
                                                           self.dict_scenarios_near_rt,

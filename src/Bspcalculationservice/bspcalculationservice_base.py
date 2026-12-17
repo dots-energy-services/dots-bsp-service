@@ -43,10 +43,6 @@ class BspcalculationserviceBase(HelicsSimulationExecutor):
         self.real_time_dispatch_period_seconds = 900
         real_time_dispatch_inputs = [
         
-            SubscriptionDescription(esdl_type="ElectricityCommodity", 
-                                    input_name="bsp_da_x_buy", 
-                                    input_unit="kWh", 
-                                    input_type=h.HelicsDataType.VECTOR),
         ]
         real_time_dispatch_outputs = [
         

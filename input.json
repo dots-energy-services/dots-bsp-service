@@ -23,15 +23,7 @@
       "description": "Optimize real-time BSP dispatch using the day-ahead schedule and near-real-time price scenarios",
       "time_period_in_seconds": 900,
       "offset_in_seconds": 1,
-      "inputs": [
-        {
-          "name": "bsp_da_x_buy",
-          "esdl_type": "ElectricityCommodity",
-          "data_type": "VECTOR",
-          "description": "Current interval day-ahead traded energy published by the BSP day-ahead calculation",
-          "unit": "kWh"
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
           "name": "e_up",
