@@ -22,7 +22,7 @@
       "name": "real time dispatch",
       "description": "Optimize real-time BSP dispatch using the day-ahead schedule and near-real-time price scenarios",
       "time_period_in_seconds": 900,
-      "offset_in_seconds": 1,
+      "offset_in_seconds": 0,
       "inputs": [],
       "outputs": [
         {
