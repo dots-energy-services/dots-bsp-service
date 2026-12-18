@@ -37,7 +37,7 @@ class Test(unittest.TestCase):
 
         with patch.object(service.influx_connector, "set_time_step_data_point") as write_point:
             for i in range(0,10):
-                time_step_info = TimeStepInformation(i, 96)
+                time_step_info = TimeStepInformation(i+1, 96)
                 da_dict_res = service.day_ahead_dispatch({}, 
                                             datetime(2024,1,1),
                                             time_step_info, 
@@ -57,12 +57,12 @@ class Test(unittest.TestCase):
 
         da_dict_res = service.day_ahead_dispatch({}, 
                                                  datetime(2024,1,1),
-                                                 TimeStepInformation(0, 96), 
+                                                 TimeStepInformation(1, 96), 
                                                  TEST_ID, 
                                                  self.energy_system)
         with patch.object(service.influx_connector, "set_time_step_data_point") as write_point:
             for i in range(0,10):
-                time_step_info = TimeStepInformation(i, 96)
+                time_step_info = TimeStepInformation(i+1, 96)
                 rt_dict_res = service.real_time_dispatch(da_dict_res, 
                                             datetime(2024,1,1),
                                             time_step_info, 
