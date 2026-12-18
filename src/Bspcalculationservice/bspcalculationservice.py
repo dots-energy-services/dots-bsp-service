@@ -23,6 +23,7 @@ class Bspcalculationservice(BspcalculationserviceBase):
         self.nEV_group = 2
         self.previous_energy = {}
         self.last_step = {}
+        self.da_results = {}
 
     def day_ahead_dispatch(self, param_dict: dict, simulation_time: datetime, time_step_number: TimeStepInformation, esdl_id: EsdlId, energy_system: EnergySystem):
         step = int(time_step_number.current_time_step_number) - 1
