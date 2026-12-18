@@ -33,7 +33,7 @@ class Test(unittest.TestCase):
         service.init_calculation_service(self.energy_system)
         
         service.model_rate = 0.5
-        service.date = 2
+        # service.date = 2
 
         with patch.object(service.influx_connector, "set_time_step_data_point") as write_point:
             for i in range(0,10):

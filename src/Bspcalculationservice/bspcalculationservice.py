@@ -23,11 +23,8 @@ class Bspcalculationservice(BspcalculationserviceBase):
         self.nEV_group = 2
         self.previous_energy = {}
         self.last_step = {}
-        self.da_results = {}
-
-    def day_ahead_dispatch(self, param_dict: dict, simulation_time: datetime, time_step_number: TimeStepInformation, esdl_id: EsdlId, energy_system: EnergySystem):
-        step = int(time_step_number.current_time_step_number) - 1
-        self.date = simulation_time.timetuple().tm_yday
+        config = self.simulator_configuration
+        self.date = config.start_time.timetuple().tm_yday
         self.rate = 0.75 # BRP-BSP resource allocation ratios (BRP)
         self.nuy = 0.9 # charging efficiency
         self.model_rate = 1.0 - self.rate  # BRP-BSP resource allocation ratios (BSP)
@@ -41,12 +38,13 @@ class Bspcalculationservice(BspcalculationserviceBase):
         # Get the DA results for the whole day
         self.da_results = self.bsp.get_result_DA_day(self.dict_scenarios, self.data_dict, self.date, self.nuy, self.model_rate)
 
-        if step == 0:
-            for esdl_id in self.simulator_configuration.esdl_ids:
-                LOGGER.info(f"Example of iterating over esdl ids: {esdl_id}")
-                self.previous_energy[esdl_id] = [float(self.data_dict[self.date]["EV_agg_min"][0])]
-                self.last_step[esdl_id] = -1
-            
+        for esdl_id in self.simulator_configuration.esdl_ids:
+            LOGGER.info(f"Example of iterating over esdl ids: {esdl_id}")
+            self.previous_energy[esdl_id] = [float(self.data_dict[self.date]["EV_agg_min"][0])]
+            self.last_step[esdl_id] = -1
+
+    def day_ahead_dispatch(self, param_dict: dict, simulation_time: datetime, time_step_number: TimeStepInformation, esdl_id: EsdlId, energy_system: EnergySystem):
+        step = int(time_step_number.current_time_step_number) - 1    
         self.influx_connector.set_time_step_data_point(esdl_id, "bsp_da_x_buy", simulation_time, self.da_results[self.date]['x_buy'][step]*self.nEV_group)
         print('----------bsp_da_x_buy, simulation_time', step, self.da_results[self.date]['x_buy']*self.nEV_group)
         bsp_da_x_buy_ls = [x*self.nEV_group for x in self.da_results[self.date]['x_buy']]
